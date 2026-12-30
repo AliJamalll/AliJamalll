@@ -96,4 +96,8 @@ if __name__ == "__main__":
         alld.update({k: n for k, (n, _) in parse(get(f"{base}?from={y}-01-01&to={y}-12-31")).items() if k <= today})
     alld.update({k: n for k, (n, _) in year.items()})
     repos = [r for r in get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner", True) if not r["fork"] and not r["private"]]
+    for r in repos:  # Flutter generates C++/HTML/Swift runner files that can outweigh the Dart code
+        if r["language"] and r["language"] != "Dart":
+            langs = get(r["languages_url"], True)
+            if "Dart" in langs: print(r["name"], langs); r["language"] = "Dart"
     write(year, alld, repos); print(sum(alld.values()), "contributions,", len(repos), "repos")
