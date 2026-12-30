@@ -1,6 +1,6 @@
 """Fetches the public contribution calendar and writes assets/contributions.svg.
 Standard library only. Exits with an error, writing nothing, if GitHub's page can't be read."""
-import datetime as dt, json, re, sys, urllib.request
+import datetime as dt, json, os, re, sys, urllib.request
 URL = "https://github.com/users/AliJamalll/contributions"
 
 def fetch():
@@ -35,6 +35,7 @@ if __name__ == "__main__":
     days = parse(fetch())
     if len(days) < 300: sys.exit(f"Only {len(days)} days found; GitHub's markup may have changed.")
     if not sum(d["count"] for d in days) and any(d["level"] for d in days): sys.exit("Counts missing from GitHub's page.")
+    os.makedirs("data", exist_ok=True)
     json.dump(days, open("data/contributions.json", "w"), indent=0)
     open("assets/contributions.svg", "w").write(render(days))
     print(len(days), "days,", sum(d["count"] for d in days), "contributions")
