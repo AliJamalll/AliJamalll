@@ -1,4 +1,4 @@
-name: Update contribution graph
+name: Update profile cards
 on:
   schedule:
     - cron: "17 6 * * *"
@@ -14,8 +14,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/update_heatmap.py
+      - run: python3 scripts/update_profile.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: data/contributions.json assets/contributions.svg
+          commit_message: "chore: refresh profile cards [skip ci]"
+          file_pattern: data/contributions.json assets/*.svg
