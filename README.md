@@ -2,6 +2,8 @@
 
 <p align="center"><img src="https://komarev.com/ghpvc/?username=alijamalll&label=Profile%20views&color=0e75b6&style=flat" alt="Profile views"></p>
 
+<p align="center"><img src="assets/portrait.svg" width="460" alt="Portrait of Ali Jamal, drawn line by line in text characters"></p>
+
 ### About me
 
 - 📱 Flutter developer at **Qimma Soft**, building apps and their backends
